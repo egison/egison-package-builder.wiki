@@ -30,6 +30,8 @@ Red Hat Enterprise Linux Server release 7.6 (Maipo)
 [fedora@ip-172-31-25-73 ~]$ cat /etc/redhat-release
 Fedora release 29 (Twenty Nine)
 
+[fedora@ip-172-31-25-73 ~]$ sudo yum install -y https://github.com/egison/egison-package-builder/releases/download/3.7.14/egison-3.7.14.x86_64.rpm
+
 [fedora@ip-172-31-25-73 ~]$ egison -e '(match-all {1 2 3 4} (list integer) [<join $a _> a])'
 {{} {1} {1 2} {1 2 3} {1 2 3 4}}
 ```
