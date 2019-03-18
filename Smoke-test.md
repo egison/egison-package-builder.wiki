@@ -1,3 +1,8 @@
+## Environment
+* egison 3.7.14
+* AWS t2.micro instances
+* AMI is x86_64
+
 ### RHEL 7.6
 
 ```
