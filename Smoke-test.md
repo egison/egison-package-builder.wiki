@@ -3,6 +3,58 @@
 * AWS t2.micro instances
 * AMI is x86_64
 
+### Ubuntu 12.04
+
+```
+ubuntu@ip-172-31-17-234:~$ uname -a
+Linux ip-172-31-17-234 3.2.0-58-virtual #88-Ubuntu SMP Tue Dec 3 17:58:13 UTC 2013 x86_64 x86_64 x86_64 GNU/Linux
+
+ubuntu@ip-172-31-17-234:~$ cat /etc/issue
+Ubuntu 12.04.4 LTS \n \l
+
+ubuntu@ip-172-31-17-234:~$ sudo dpkg -i ./egison-3.7.14.x86_64.deb
+
+ubuntu@ip-172-31-17-234:~$ egison -e '(match-all {1 2 3 4} (list integer) [<join $a $b> a])'
+{{} {1} {1 2} {1 2 3} {1 2 3 4}}
+```
+
+
+### CentOS 6.10
+
+```
+[centos@ip-172-31-34-21 ~]$ uname -a
+Linux ip-172-31-34-21 2.6.32-754.10.1.el6.x86_64 #1 SMP Tue Jan 15 17:07:28 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+
+[centos@ip-172-31-34-21 ~]$ cat /etc/redhat-release
+CentOS release 6.10 (Final)
+
+## centos 6 の yum は https 対応してなかった
+[centos@ip-172-31-34-21 ~]$ sudo yum install ./egison-3.7.14.x86_64.rpm
+[centos@ip-172-31-34-21 ~]$ egison -e '(match-all {1 2 3 4} (list integer) [<join $a $b> a])'
+{{} {1} {1 2} {1 2 3} {1 2 3 4}}
+```
+
+### CentOS 5.11
+
+```
+[root@ip-172-31-0-241 ~]# uname -a
+Linux ip-172-31-0-241 2.6.18-398.el5 #1 SMP Tue Sep 16 20:50:52 EDT 2014 x86_64 x86_64 x86_64 GNU/Linux
+
+[root@ip-172-31-0-241 ~]# cat /etc/redhat-release
+CentOS release 5.11 (Final)
+
+[root@ip-172-31-0-241 ~]# rpm -ivh ./egison-3.7.14.x86_64.rpm
+error: Failed dependencies:
+        rpmlib(FileDigests) <= 4.6.0-1 is needed by egison-3.7.14-1552916275.x86_64
+        rpmlib(PayloadIsXz) <= 5.2-1 is needed by egison-3.7.14-1552916275.x86_64
+
+[root@ip-172-31-0-241 ~]# tar zxvf egison-3.7.14.x86_64.tar.gz
+
+[root@ip-172-31-0-241 ~]# ./egison-3.7.14/bin/egison
+FATAL: kernel too old
+Segmentation fault
+```
+
 ### RHEL 7.6
 
 ```
